@@ -1,0 +1,310 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 33% 98%;
+    --foreground: 200 25% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 200 25% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 200 25% 15%;
+
+    --primary: 174 60% 32%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 40 30% 94%;
+    --secondary-foreground: 200 25% 15%;
+
+    --muted: 40 20% 95%;
+    --muted-foreground: 200 10% 46%;
+
+    --accent: 174 40% 92%;
+    --accent-foreground: 174 60% 25%;
+
+    --destructive: 4 80% 63%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 40 15% 89%;
+    --input: 40 15% 89%;
+    --ring: 174 60% 32%;
+
+    --radius: 0.75rem;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    --success: 152 60% 40%;
+    --success-foreground: 0 0% 100%;
+    --urgent: 4 80% 63%;
+    --urgent-foreground: 0 0% 100%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 174 60% 32%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 174 40% 92%;
+    --sidebar-accent-foreground: 174 60% 25%;
+    --sidebar-border: 40 15% 89%;
+    --sidebar-ring: 174 60% 32%;
+  }
+
+  .dark {
+    --background: 200 25% 8%;
+    --foreground: 40 20% 95%;
+
+    --card: 200 20% 12%;
+    --card-foreground: 40 20% 95%;
+
+    --popover: 200 20% 12%;
+    --popover-foreground: 40 20% 95%;
+
+    --primary: 174 55% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 200 15% 18%;
+    --secondary-foreground: 40 20% 95%;
+
+    --muted: 200 15% 18%;
+    --muted-foreground: 200 10% 60%;
+
+    --accent: 174 30% 18%;
+    --accent-foreground: 174 55% 70%;
+
+    --destructive: 4 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 200 15% 20%;
+    --input: 200 15% 20%;
+    --ring: 174 55% 45%;
+
+    --warning: 38 80% 50%;
+    --warning-foreground: 0 0% 100%;
+    --success: 152 50% 45%;
+    --success-foreground: 0 0% 100%;
+    --urgent: 4 70% 50%;
+    --urgent-foreground: 0 0% 100%;
+
+    --sidebar-background: 200 25% 8%;
+    --sidebar-foreground: 40 20% 95%;
+    --sidebar-primary: 174 55% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 174 30% 18%;
+    --sidebar-accent-foreground: 174 55% 70%;
+    --sidebar-border: 200 15% 20%;
+    --sidebar-ring: 174 55% 45%;
+  }
+}
+
+/* Department Themes (Outside @layer to prevent purging) */
+.theme-cse {
+  --primary: 210 100% 50%;
+  --primary-foreground: 0 0% 100%;
+  --accent: 210 100% 95%;
+  --ring: 210 100% 50%;
+}
+.dark .theme-cse, .dark.theme-cse {
+  --primary: 210 90% 55%;
+  --accent: 210 80% 20%;
+  --ring: 210 90% 55%;
+}
+
+.theme-ee {
+  --primary: 45 100% 50%;
+  --primary-foreground: 200 25% 15%;
+  --accent: 45 100% 95%;
+  --ring: 45 100% 50%;
+}
+.dark .theme-ee, .dark.theme-ee {
+  --primary: 45 90% 45%;
+  --primary-foreground: 200 25% 15%;
+  --accent: 45 80% 20%;
+  --ring: 45 90% 45%;
+}
+
+.theme-extc {
+  --primary: 185 80% 40%;
+  --primary-foreground: 0 0% 100%;
+  --accent: 185 80% 95%;
+  --ring: 185 80% 40%;
+}
+.dark .theme-extc, .dark.theme-extc {
+  --primary: 185 70% 45%;
+  --accent: 185 80% 20%;
+  --ring: 185 70% 45%;
+}
+
+.theme-chem {
+  --primary: 340 70% 50%;
+  --primary-foreground: 0 0% 100%;
+  --accent: 340 70% 95%;
+  --ring: 340 70% 50%;
+}
+.dark .theme-chem, .dark.theme-chem {
+  --primary: 340 60% 55%;
+  --accent: 340 60% 20%;
+  --ring: 340 60% 55%;
+}
+
+.theme-textile {
+  --primary: 280 65% 55%;
+  --primary-foreground: 0 0% 100%;
+  --accent: 280 65% 95%;
+  --ring: 280 65% 55%;
+}
+.dark .theme-textile, .dark.theme-textile {
+  --primary: 280 55% 60%;
+  --accent: 280 50% 20%;
+  --ring: 280 55% 60%;
+}
+
+.theme-mech {
+  --primary: 15 80% 50%;
+  --primary-foreground: 0 0% 100%;
+  --accent: 15 80% 95%;
+  --ring: 15 80% 50%;
+}
+.dark .theme-mech, .dark.theme-mech {
+  --primary: 15 70% 55%;
+  --accent: 15 70% 20%;
+  --ring: 15 70% 55%;
+}
+
+.theme-civil {
+  --primary: 150 65% 35%;
+  --primary-foreground: 0 0% 100%;
+  --accent: 150 65% 95%;
+  --ring: 150 65% 35%;
+}
+.dark .theme-civil, .dark.theme-civil {
+  --primary: 150 55% 45%;
+  --accent: 150 50% 20%;
+  --ring: 150 55% 45%;
+}
+
+.theme-antiragging {
+  --primary: 0 85% 55%;
+  --primary-foreground: 0 0% 100%;
+  --accent: 0 85% 95%;
+  --ring: 0 85% 55%;
+}
+.dark .theme-antiragging, .dark.theme-antiragging {
+  --primary: 0 75% 60%;
+  --accent: 0 75% 20%;
+  --ring: 0 75% 60%;
+}
+
+.theme-hostel {
+  --primary: 24 90% 55%; 
+  --primary-foreground: 0 0% 100%;
+  --accent: 24 90% 95%;
+  --ring: 24 90% 55%;
+}
+.dark .theme-hostel, .dark.theme-hostel {
+  --primary: 24 85% 50%;
+  --accent: 24 80% 20%;
+  --ring: 24 85% 50%;
+}
+
+.theme-security {
+  --primary: 220 80% 40%;
+  --primary-foreground: 0 0% 100%;
+  --accent: 220 80% 95%;
+  --ring: 220 80% 40%;
+}
+.dark .theme-security, .dark.theme-security {
+  --primary: 220 70% 50%;
+  --accent: 220 60% 20%;
+  --ring: 220 70% 50%;
+}
+
+.theme-superadmin {
+  --primary: 220 20% 30%;
+  --primary-foreground: 0 0% 100%;
+  --accent: 220 20% 95%;
+  --ring: 220 20% 30%;
+}
+.dark .theme-superadmin, .dark.theme-superadmin {
+  --primary: 220 15% 40%;
+  --accent: 220 15% 15%;
+  --ring: 220 15% 40%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Fraunces', serif;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-md border border-border/50 shadow-sm;
+  }
+  .gradient-primary {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary) / 0.8));
+  }
+  .gradient-warm {
+    background: linear-gradient(135deg, hsl(40 33% 98%), hsl(174 40% 96%));
+  }
+  .gradient-urgent {
+    background: linear-gradient(135deg, hsl(4 80% 63%), hsl(38 92% 50%));
+  }
+}
+
+/* Dark mode transition */
+html {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Pulse animation for emergency */
+@keyframes pulse-gentle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+.animate-pulse-gentle {
+  animation: pulse-gentle 2s ease-in-out infinite;
+}
+
+/* Skeleton loader */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, hsl(var(--muted)) 25%, hsl(var(--muted-foreground) / 0.08) 50%, hsl(var(--muted)) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  border-radius: 0.5rem;
+}
+
+/* Premium Dashboard Animations */
+@keyframes background-pan {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.background-animate {
+  background-size: 200% 200%;
+  animation: background-pan 3s ease infinite;
+}
+
+@keyframes pulse-slow {
+  0%, 100% { transform: scale(1) translate(0, 0); opacity: 0.8; }
+  50% { transform: scale(1.05) translate(2%, 2%); opacity: 1; }
+}
+.animate-pulse-slow {
+  animation: pulse-slow 8s ease-in-out infinite;
+}
